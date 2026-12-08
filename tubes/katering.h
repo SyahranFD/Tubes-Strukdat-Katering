@@ -1,0 +1,6 @@
+#ifndef KATERING_H_INCLUDED
+#define KATERING_H_INCLUDED
+
+
+
+#endif // KATERING_H_INCLUDED
