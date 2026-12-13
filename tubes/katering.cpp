@@ -179,3 +179,74 @@ void deleteRelasi(adrResep R, adrBahan B) {
         delete P;
     }
 }
+
+bool cekStokResep(adrResep R, int porsi) {
+    bool cukup = true;
+    adrRelasi P = R->firstRelasi;
+    while (P != nullptr && cukup) {
+        float kebutuhan = P->takaran * porsi / R->info.jumlahPorsi;
+        if (P->bahan->info.stok + TOLERANSI_STOK < kebutuhan) {
+            cukup = false;
+        }
+        P = P->next;
+    }
+    return cukup;
+}
+
+void kurangiStokResep(adrResep R, int porsi) {
+    adrRelasi P = R->firstRelasi;
+    while (P != nullptr) {
+        float kebutuhan = P->takaran * porsi / R->info.jumlahPorsi;
+        P->bahan->info.stok = P->bahan->info.stok - kebutuhan;
+        if (P->bahan->info.stok < TOLERANSI_STOK) {
+            P->bahan->info.stok = 0;
+        }
+        P = P->next;
+    }
+}
+
+void masakResep(adrResep R, int porsi) {
+    if (porsi <= 0) {
+        cout << "Jumlah porsi harus lebih dari 0." << endl;
+    } else if (R->firstRelasi == nullptr) {
+        cout << "Resep belum memiliki bahan." << endl;
+    } else if (cekStokResep(R, porsi)) {
+        kurangiStokResep(R, porsi);
+        cout << R->info.namaMasakan << " berhasil dimasak untuk " << porsi
+             << " porsi." << endl;
+        adrRelasi P = R->firstRelasi;
+        while (P != nullptr) {
+            cout << "  Sisa " << P->bahan->info.namaBahan << ": "
+                 << P->bahan->info.stok << " " << P->bahan->info.satuan << endl;
+            P = P->next;
+        }
+    } else {
+        cout << "Stok tidak cukup, " << R->info.namaMasakan << " batal dimasak."
+             << endl;
+        adrRelasi P = R->firstRelasi;
+        while (P != nullptr) {
+            float kebutuhan = P->takaran * porsi / R->info.jumlahPorsi;
+            if (P->bahan->info.stok + TOLERANSI_STOK < kebutuhan) {
+                cout << "  " << P->bahan->info.namaBahan << " kurang "
+                     << kebutuhan - P->bahan->info.stok << " "
+                     << P->bahan->info.satuan << endl;
+            }
+            P = P->next;
+        }
+    }
+}
+
+void resepTidakDapatDimasak(ListResep LR) {
+    bool ada = false;
+    adrResep R = LR.first;
+    while (R != nullptr) {
+        if (!cekStokResep(R, R->info.jumlahPorsi)) {
+            cout << R->info.kodeResep << " - " << R->info.namaMasakan << endl;
+            ada = true;
+        }
+        R = R->next;
+    }
+    if (!ada) {
+        cout << "Semua resep dapat dimasak." << endl;
+    }
+}
