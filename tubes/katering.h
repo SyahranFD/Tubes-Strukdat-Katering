@@ -1,10 +1,7 @@
 #ifndef KATERING_H_INCLUDED
 #define KATERING_H_INCLUDED
 
-#include <cstddef>
 #include <string>
-
-#define Nil NULL
 
 /* Data bahan dan resep */
 struct infoBahan {
