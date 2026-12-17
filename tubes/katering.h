@@ -1,22 +1,25 @@
 #ifndef KATERING_H_INCLUDED
 #define KATERING_H_INCLUDED
 
+#include <iostream>
 #include <string>
+
+using namespace std;
 
 /* Data bahan dan resep */
 struct infoBahan {
-    std::string kodeBahan;
-    std::string namaBahan;
-    std::string kategoriBahan;
-    std::string satuan;
+    string kodeBahan;
+    string namaBahan;
+    string kategoriBahan;
+    string satuan;
     int hargaPerSatuan;
     float stok;
 };
 
 struct infoResep {
-    std::string kodeResep;
-    std::string namaMasakan;
-    std::string kategori;
+    string kodeResep;
+    string namaMasakan;
+    string kategori;
     int jumlahPorsi;
     float estimasiBiaya;
 };
@@ -79,17 +82,17 @@ void createListBahan(ListBahan &LB);
 void createListResep(ListResep &LR);
 void createListPesanan(ListPesanan &LP);
 /* I.S. List belum diinisialisasi.
-   F.S. first dan last (jika ada) bernilai Nil. */
+   F.S. first dan last (jika ada) bernilai nullptr. */
 
-/* Alokasi menghasilkan elemen baru dengan tautan list bernilai Nil. */
+/* Alokasi menghasilkan elemen baru dengan tautan list bernilai nullptr. */
 adrBahan alokasiBahan(infoBahan X);
 adrResep alokasiResep(infoResep X);
 adrRelasi alokasiRelasi(adrBahan B, float takaran);
 adrPesanan alokasiPesanan(adrResep R, int porsi);
 
 /* Resep */
-adrResep searchResep(ListResep LR, std::string kodeResep);
-/* Mengembalikan alamat resep dengan kode tersebut, atau Nil jika tidak ada. */
+adrResep searchResep(ListResep LR, string kodeResep);
+/* Mengembalikan alamat resep dengan kode tersebut, atau nullptr jika tidak ada. */
 
 void insertLastResep(ListResep &LR, adrResep R);
 /* I.S. R sudah dialokasikan, kodenya unik dan jumlah porsinya positif.
@@ -105,8 +108,8 @@ float hitungBiaya(adrResep R);
 /* Mengembalikan biaya untuk jumlah porsi dasar tanpa mengubah key lama. */
 
 /* Bahan */
-adrBahan searchBahan(ListBahan LB, std::string kodeBahan);
-/* Mengembalikan alamat bahan dengan kode tersebut, atau Nil jika tidak ada. */
+adrBahan searchBahan(ListBahan LB, string kodeBahan);
+/* Mengembalikan alamat bahan dengan kode tersebut, atau nullptr jika tidak ada. */
 
 void insertFirstBahan(ListBahan &LB, adrBahan P);
 /* I.S. LB mungkin kosong. P sudah dialokasikan dan kodenya belum ada di LB.
@@ -171,21 +174,21 @@ void daftarBelanja(ListBahan LB, ListPesanan LP);
 
 void kosongkanPesanan(ListPesanan &LP);
 /* I.S. LP mungkin kosong.
-   F.S. Semua elemen pesanan dilepas. LP.first bernilai Nil dan resep tetap ada. */
+   F.S. Semua elemen pesanan dilepas. LP.first bernilai nullptr dan resep tetap ada. */
 
 /* Pohon biaya resep */
 void createTree(adrNode &root);
 adrNode alokasiNode(adrResep R);
-/* Key diambil dari estimasiBiaya milik R. Kedua anak bernilai Nil. */
+/* Key diambil dari estimasiBiaya milik R. Kedua anak bernilai nullptr. */
 
 void insertNode(adrNode &root, adrNode P);
 /* I.S. Resep yang ditunjuk P belum terindeks.
    F.S. Key lebih kecil masuk ke kiri, key sama atau lebih besar ke kanan. */
 
-adrNode searchNode(adrNode root, float key, std::string kodeResep);
-/* Mengembalikan node yang cocok pada kedua nilai, atau Nil. */
+adrNode searchNode(adrNode root, float key, string kodeResep);
+/* Mengembalikan node yang cocok pada kedua nilai, atau nullptr. */
 
-void deleteNode(adrNode &root, float key, std::string kodeResep);
+void deleteNode(adrNode &root, float key, string kodeResep);
 /* I.S. Pohon mungkin kosong.
    F.S. Node yang cocok dilepas bila ada. Resep asal tetap hidup.
         Untuk dua anak, gunakan penerus in-order dari subtree kanan. */
@@ -196,7 +199,7 @@ void postOrder(adrNode root);
 
 adrNode nilaiMin(adrNode root);
 adrNode nilaiMax(adrNode root);
-/* Keduanya mengembalikan Nil jika pohon kosong. */
+/* Keduanya mengembalikan nullptr jika pohon kosong. */
 
 int tinggiTree(adrNode root);
 /* Tinggi dihitung dalam jumlah simpul. Pohon kosong 0 dan daun 1. */
@@ -204,7 +207,7 @@ int tinggiTree(adrNode root);
 int jumlahNode(adrNode root);
 
 void bangunPohonBiaya(ListResep LR, adrNode &root);
-/* I.S. Data awal dan relasi sudah dimuat. root bernilai Nil.
+/* I.S. Data awal dan relasi sudah dimuat. root bernilai nullptr.
    F.S. Biaya setiap resep tersimpan dan tiap resep memiliki satu node. */
 
 void perbaruiNodeResep(adrNode &root, adrResep R);
