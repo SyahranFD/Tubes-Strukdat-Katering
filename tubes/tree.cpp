@@ -156,17 +156,58 @@ int jumlahNode(adrNode root) {
     return 1 + jumlahNode(root->left) + jumlahNode(root->right);
 }
 
+void cetakDuplikatHarga(adrNode root, adrNode targetNode, bool &adaDuplikat) {
+    if (root == nullptr || targetNode == nullptr) {
+        return;
+    }
+
+    if (root->info.estimasiBiaya > targetNode->info.estimasiBiaya) {
+        cetakDuplikatHarga(root->left, targetNode, adaDuplikat);
+    } else if (root->info.estimasiBiaya < targetNode->info.estimasiBiaya) {
+        cetakDuplikatHarga(root->right, targetNode, adaDuplikat);
+    } else {
+        // harga sama
+        if (root != targetNode) {
+            cout << "  - [" << root->info.idResep << "] "
+                 << root->info.namaResep << " - Rp"
+                 << root->info.estimasiBiaya << "\n";
+            adaDuplikat = true;
+        }
+        cetakDuplikatHarga(root->left, targetNode, adaDuplikat);
+        cetakDuplikatHarga(root->right, targetNode, adaDuplikat);
+    }
+}
+
 void tampilkanMinMax(adrNode root) {
     adrNode minN = nilaiMin(root);
     adrNode maxN = nilaiMax(root);
 
     if (minN != nullptr && maxN != nullptr) {
-        cout << "Termurah : [" << minN->info.idResep << "] "
+        // min asli (secara pohon)
+        cout << "Termurah (Node Min Tree) : [" << minN->info.idResep << "] "
              << minN->info.namaResep << " - Rp"
-             << minN->info.estimasiBiaya << "\n";
-        cout << "Termahal : [" << maxN->info.idResep << "] "
+             << minN->info.estimasiBiaya << "\n\n";
+        // cek duplikat min by harga sama (secara harga bukan pohon)
+        cout << "Duplikat Harga Termurah  :\n";
+        bool adaDuplikatMin = false;
+        cetakDuplikatHarga(root, minN, adaDuplikatMin);
+        if (!adaDuplikatMin) {
+            cout << "  (Tidak ada duplikat harga)\n";
+        }
+
+        cout << "\n---------------------------------------------\n";
+
+        // max asli (secara pohon)
+        cout << "Termahal (Node Max Tree) : [" << maxN->info.idResep << "] "
              << maxN->info.namaResep << " - Rp"
-             << maxN->info.estimasiBiaya << "\n";
+             << maxN->info.estimasiBiaya << "\n\n";
+        // cek duplikat max by harga sama (secara harga bukan pohon)
+        cout << "Duplikat Harga Termahal  :\n";
+        bool adaDuplikatMax = false;
+        cetakDuplikatHarga(root, maxN, adaDuplikatMax);
+        if (!adaDuplikatMax) {
+            cout << "  (Tidak ada duplikat harga)\n";
+        }
     } else {
         cout << "Pohon biaya masih kosong.\n";
     }

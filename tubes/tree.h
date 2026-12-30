@@ -43,6 +43,7 @@ adrNode nilaiMin(adrNode root);
 adrNode nilaiMax(adrNode root);
 int tinggiTree(adrNode root);
 int jumlahNode(adrNode root);
+void cetakDuplikatHarga(adrNode root, adrNode targetNode, bool &adaDuplikat););
 void tampilkanMinMax(adrNode root);
 void tampilkanStatistikTree(adrNode root);
 
