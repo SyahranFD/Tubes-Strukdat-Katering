@@ -1,154 +1,137 @@
-#include "tree.h"
+#include "katering.h"
 
 using namespace std;
 
-// --- PRIMITIF ---
-
-void createTree(BinTree &T) {
-    T.root = nullptr;
+/* REZA FAHRI AFIDAN */
+void createTree(adrNode &root) {
+    root = nullptr;
 }
 
-adrNode alokasiNode(InfoBiayaResep x) {
-    adrNode p = new NodeTree;
-    p->info = x;
-    p->left = nullptr;
-    p->right = nullptr;
-    return p;
+/* REZA FAHRI AFIDAN */
+adrNode alokasiNode(adrResep R) {
+    adrNode P = new nodeBST;
+    P->key = R->info.estimasiBiaya;
+    P->resep = R;
+    P->left = nullptr;
+    P->right = nullptr;
+    return P;
 }
 
-void insertNode(adrNode &root, adrNode p) {
-    if (p == nullptr) {
-        return;
-    }
-
+/* REZA FAHRI AFIDAN */
+void insertNode(adrNode &root, adrNode P) {
     if (root == nullptr) {
-        root = p;
-    } else if (p->info.estimasiBiaya < root->info.estimasiBiaya) {
-        insertNode(root->left, p);
+        root = P;
+    } else if (P->key < root->key) {
+        insertNode(root->left, P);
     } else {
-        insertNode(root->right, p);
+        insertNode(root->right, P);
     }
 }
 
-adrNode searchNode(adrNode root, int biaya, string idResep) {
+/* REZA FAHRI AFIDAN */
+adrNode searchNode(adrNode root, float key, string kodeResep) {
     if (root == nullptr) {
         return nullptr;
-    }
-
-    if (root->info.estimasiBiaya == biaya && root->info.idResep == idResep) {
+    } else if (key < root->key) {
+        return searchNode(root->left, key, kodeResep);
+    } else if (key == root->key && root->resep->info.kodeResep == kodeResep) {
         return root;
-    } else if (biaya < root->info.estimasiBiaya) {
-        return searchNode(root->left, biaya, idResep);
     } else {
-        return searchNode(root->right, biaya, idResep);
+        return searchNode(root->right, key, kodeResep);
     }
 }
 
-void deleteNode(adrNode &root, int biaya, string idResep) {
-    if (root == nullptr) {
-        return;
-    }
-
-    if (biaya < root->info.estimasiBiaya) {
-        deleteNode(root->left, biaya, idResep);
-    } else if (biaya > root->info.estimasiBiaya) {
-        deleteNode(root->right, biaya, idResep);
-    } else {
-        // key nya kan harga, terus id nya sama atau ngga
-        if (root->info.idResep != idResep) {
-            deleteNode(root->right, biaya, idResep);
+/* REZA FAHRI AFIDAN */
+void deleteNode(adrNode &root, float key, string kodeResep) {
+    if (root != nullptr) {
+        if (key < root->key) {
+            deleteNode(root->left, key, kodeResep);
+        } else if (key > root->key || root->resep->info.kodeResep != kodeResep) {
+            deleteNode(root->right, key, kodeResep);
+        } else if (root->left != nullptr && root->right != nullptr) {
+            // dua anak: diganti successor agar key kembar tetap di kanan
+            adrNode S = nilaiMin(root->right);
+            root->key = S->key;
+            root->resep = S->resep;
+            deleteNode(root->right, S->key, S->resep->info.kodeResep);
         } else {
-            // leaf
-            if (root->left == nullptr && root->right == nullptr) {
-                adrNode temp = root;
-                root = nullptr;
-                delete temp;
-            }
-            // child kanan
-            else if (root->left == nullptr) {
-                adrNode temp = root;
-                root = root->right;
-                delete temp;
-            }
-            // child kiri
-            else if (root->right == nullptr) {
-                adrNode temp = root;
+            adrNode P = root;
+            if (root->left != nullptr) {
                 root = root->left;
-                delete temp;
+            } else {
+                root = root->right;
             }
-            // child kanan kiri
-            else {
-                adrNode succ = nilaiMin(root->right);
-                root->info = succ->info;
-                deleteNode(root->right, succ->info.estimasiBiaya, succ->info.idResep);
-            }
+            delete P;
         }
     }
 }
 
-// --- TRANVERSAL ---
+/* REZA FAHRI AFIDAN */
+void tampilNode(adrNode P) {
+    tampilBarisResep(P->resep);
+}
 
+/* REZA FAHRI AFIDAN */
 void inOrder(adrNode root) {
     if (root != nullptr) {
         inOrder(root->left);
-        cout << "[" << root->info.idResep << "] "
-             << root->info.namaResep << " - Rp"
-             << root->info.estimasiBiaya << "\n";
+        tampilNode(root);
         inOrder(root->right);
     }
 }
 
+/* REZA FAHRI AFIDAN */
 void preOrder(adrNode root) {
     if (root != nullptr) {
-        cout << "[" << root->info.idResep << "] "
-             << root->info.namaResep << " - Rp"
-             << root->info.estimasiBiaya << "\n";
+        tampilNode(root);
         preOrder(root->left);
         preOrder(root->right);
     }
 }
 
+/* REZA FAHRI AFIDAN */
 void postOrder(adrNode root) {
     if (root != nullptr) {
         postOrder(root->left);
         postOrder(root->right);
-        cout << "[" << root->info.idResep << "] "
-             << root->info.namaResep << " - Rp"
-             << root->info.estimasiBiaya << "\n";
+        tampilNode(root);
     }
 }
 
-// --- PROPERTI ---
-
+/* REZA FAHRI AFIDAN */
 adrNode nilaiMin(adrNode root) {
-    if (root == nullptr) {
-        return nullptr;
-    }
-    while (root->left != nullptr) {
-        root = root->left;
+    if (root != nullptr) {
+        while (root->left != nullptr) {
+            root = root->left;
+        }
     }
     return root;
 }
 
+/* REZA FAHRI AFIDAN */
 adrNode nilaiMax(adrNode root) {
-    if (root == nullptr) {
-        return nullptr;
-    }
-    while (root->right != nullptr) {
-        root = root->right;
+    if (root != nullptr) {
+        while (root->right != nullptr) {
+            root = root->right;
+        }
     }
     return root;
 }
 
+/* REZA FAHRI AFIDAN */
 int tinggiTree(adrNode root) {
     if (root == nullptr) {
-        return 0; // Pohon kosong = 0 (ubah ke -1 jika memakai aturan tinggi edge)
+        return 0;
     }
     int kiri = tinggiTree(root->left);
     int kanan = tinggiTree(root->right);
-    return 1 + max(kiri, kanan);
+    if (kiri > kanan) {
+        return 1 + kiri;
+    }
+    return 1 + kanan;
 }
 
+/* REZA FAHRI AFIDAN */
 int jumlahNode(adrNode root) {
     if (root == nullptr) {
         return 0;
@@ -156,124 +139,17 @@ int jumlahNode(adrNode root) {
     return 1 + jumlahNode(root->left) + jumlahNode(root->right);
 }
 
-void cetakDuplikatHarga(adrNode root, adrNode targetNode, bool &adaDuplikat) {
-    if (root == nullptr || targetNode == nullptr) {
-        return;
-    }
-
-    if (root->info.estimasiBiaya > targetNode->info.estimasiBiaya) {
-        cetakDuplikatHarga(root->left, targetNode, adaDuplikat);
-    } else if (root->info.estimasiBiaya < targetNode->info.estimasiBiaya) {
-        cetakDuplikatHarga(root->right, targetNode, adaDuplikat);
-    } else {
-        // harga sama
-        if (root != targetNode) {
-            cout << "  - [" << root->info.idResep << "] "
-                 << root->info.namaResep << " - Rp"
-                 << root->info.estimasiBiaya << "\n";
-            adaDuplikat = true;
-        }
-        cetakDuplikatHarga(root->left, targetNode, adaDuplikat);
-        cetakDuplikatHarga(root->right, targetNode, adaDuplikat);
-    }
-}
-
-void tampilkanMinMax(adrNode root) {
-    adrNode minN = nilaiMin(root);
-    adrNode maxN = nilaiMax(root);
-
-    if (minN != nullptr && maxN != nullptr) {
-        // min asli (secara pohon)
-        cout << "Termurah (Node Min Tree) : [" << minN->info.idResep << "] "
-             << minN->info.namaResep << " - Rp"
-             << minN->info.estimasiBiaya << "\n\n";
-        // cek duplikat min by harga sama (secara harga bukan pohon)
-        cout << "Duplikat Harga Termurah  :\n";
-        bool adaDuplikatMin = false;
-        cetakDuplikatHarga(root, minN, adaDuplikatMin);
-        if (!adaDuplikatMin) {
-            cout << "  (Tidak ada duplikat harga)\n";
-        }
-
-        cout << "\n---------------------------------------------\n";
-
-        // max asli (secara pohon)
-        cout << "Termahal (Node Max Tree) : [" << maxN->info.idResep << "] "
-             << maxN->info.namaResep << " - Rp"
-             << maxN->info.estimasiBiaya << "\n\n";
-        // cek duplikat max by harga sama (secara harga bukan pohon)
-        cout << "Duplikat Harga Termahal  :\n";
-        bool adaDuplikatMax = false;
-        cetakDuplikatHarga(root, maxN, adaDuplikatMax);
-        if (!adaDuplikatMax) {
-            cout << "  (Tidak ada duplikat harga)\n";
-        }
-    } else {
-        cout << "Pohon biaya masih kosong.\n";
-    }
-}
-
-void tampilkanStatistikTree(adrNode root) {
-    cout << "Tinggi Pohon : " << tinggiTree(root) << "\n";
-    cout << "Jumlah Node  : " << jumlahNode(root) << "\n";
-}
-
-// --- SINKRONISASI MLL ---
-
-void hapusSemuaNode(adrNode &root) {
+/* REZA FAHRI AFIDAN */
+void cariRentangBiaya(adrNode root, float bawah, float atas) {
     if (root != nullptr) {
-        hapusSemuaNode(root->left);
-        hapusSemuaNode(root->right);
-        delete root;
-        root = nullptr;
-    }
-}
-
-void bangunPohonBiaya(ListResep L1, BinTree &T) {
-    hapusSemuaNode(T.root);
-
-    /* Nanti setelah merge dengan mll.h milik Anggota 1, uncomment blok ini:
-    adrResep P = L1.first;
-    while (P != nullptr) {
-        InfoBiayaResep data;
-        data.estimasiBiaya = hitungBiaya(P);
-        data.idResep = P->info.kodeResep;
-        data.namaResep = P->info.namaMasakan;
-        data.pResep = P;
-
-        adrNode nodeBaru = alokasiNode(data);
-        insertNode(T.root, nodeBaru);
-        P = P->next;
-    }
-    */
-    cout << "Pohon biaya berhasil disinkronkan.\n";
-}
-
-void perbaruiNodeResep(BinTree &T, int biayaLama, InfoBiayaResep dataBaru) {
-    deleteNode(T.root, biayaLama, dataBaru.idResep);
-    adrNode p = alokasiNode(dataBaru);
-    insertNode(T.root, p);
-}
-
-void cariRentangBiaya(adrNode root, int minBiaya, int maxBiaya) {
-    if (root == nullptr) {
-        return;
-    }
-
-    // cari memenuhi min
-    if (root->info.estimasiBiaya > minBiaya) {
-        cariRentangBiaya(root->left, minBiaya, maxBiaya);
-    }
-
-    // return yang memenuhi range
-    if (root->info.estimasiBiaya >= minBiaya && root->info.estimasiBiaya <= maxBiaya) {
-        cout << "[" << root->info.idResep << "] "
-             << root->info.namaResep << " - Rp"
-             << root->info.estimasiBiaya << "\n";
-    }
-
-    // Telusuri child kanan misal parent udah ngga memenuhi soalnya kan siapa tau child kanan lbih besarnya dari parent itu memenuhi range
-    if (root->info.estimasiBiaya <= maxBiaya) {
-        cariRentangBiaya(root->right, minBiaya, maxBiaya);
+        if (root->key > bawah) {
+            cariRentangBiaya(root->left, bawah, atas);
+        }
+        if (root->key >= bawah && root->key <= atas) {
+            tampilNode(root);
+        }
+        if (root->key <= atas) {
+            cariRentangBiaya(root->right, bawah, atas);
+        }
     }
 }

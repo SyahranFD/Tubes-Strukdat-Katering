@@ -2,58 +2,74 @@
 #define TREE_H_INCLUDED
 
 #include <iostream>
-#include "mll.h" //nanti ganti aja
+#include <string>
+
 using namespace std;
 
-typedef struct ElmResep *adrResep; //ke mll
+typedef struct elmResep *adrResep;
+typedef struct nodeBST *adrNode;
 
-struct InfoBiayaResep {
-    int estimasiBiaya;
-    string idResep;
-    string namaResep;
-    adrResep pResep;     //ke mll
-};
-
-typedef struct NodeTree *adrNode;
-
-struct NodeTree {
-    InfoBiayaResep info;
+struct nodeBST {
+    float key;
+    adrResep resep;
     adrNode left;
     adrNode right;
 };
 
-struct BinTree {
-    adrNode root;
-};
+void createTree(adrNode &root);
+/* I.S. sembarang
+   F.S. terbentuk tree kosong */
 
-// primitif
-void createTree(BinTree &T);
-adrNode alokasiNode(InfoBiayaResep x);
-void insertNode(adrNode &root, adrNode p);
-adrNode searchNode(adrNode root, int biaya, string idResep);
-void deleteNode(adrNode &root, int biaya, string idResep);
+adrNode alokasiNode(adrResep R);
+/* I.S. R terdefinisi
+   F.S. mengembalikan node baru dengan key estimasi biaya R, left dan right bernilai nullptr */
 
-// tranversal
+void insertNode(adrNode &root, adrNode P);
+/* I.S. tree mungkin kosong, P terdefinisi
+   F.S. P masuk ke tree, key yang lebih kecil di kiri, key sama atau lebih besar di kanan */
+
+adrNode searchNode(adrNode root, float key, string kodeResep);
+/* I.S. tree mungkin kosong
+   F.S. mengembalikan node dengan key dan kode resep yang dicari, atau nullptr jika tidak ada */
+
+void deleteNode(adrNode &root, float key, string kodeResep);
+/* I.S. tree mungkin kosong
+   F.S. node dengan key dan kode resep tersebut dihapus, data resep tetap ada */
+
+void tampilNode(adrNode P);
+/* I.S. P terdefinisi
+   F.S. menampilkan kode, nama, dan biaya resep pada node P */
+
 void inOrder(adrNode root);
+/* I.S. tree mungkin kosong
+   F.S. menampilkan semua node dengan urutan kiri, root, kanan */
+
 void preOrder(adrNode root);
+/* I.S. tree mungkin kosong
+   F.S. menampilkan semua node dengan urutan root, kiri, kanan */
+
 void postOrder(adrNode root);
+/* I.S. tree mungkin kosong
+   F.S. menampilkan semua node dengan urutan kiri, kanan, root */
 
-// properti
 adrNode nilaiMin(adrNode root);
+/* I.S. tree mungkin kosong
+   F.S. mengembalikan node dengan key terkecil, atau nullptr jika tree kosong */
+
 adrNode nilaiMax(adrNode root);
+/* I.S. tree mungkin kosong
+   F.S. mengembalikan node dengan key terbesar, atau nullptr jika tree kosong */
+
 int tinggiTree(adrNode root);
+/* I.S. tree mungkin kosong
+   F.S. mengembalikan tinggi tree dalam jumlah tingkat, tree kosong bernilai 0 */
+
 int jumlahNode(adrNode root);
-void cetakDuplikatHarga(adrNode root, adrNode targetNode, bool &adaDuplikat););
-void tampilkanMinMax(adrNode root);
-void tampilkanStatistikTree(adrNode root);
+/* I.S. tree mungkin kosong
+   F.S. mengembalikan jumlah node pada tree */
 
-// bagian sinkron sama mll
-void bangunPohonBiaya(ListResep L1, BinTree &T);
-void perbaruiNodeResep(BinTree &T, int biayaLama, InfoBiayaResep dataBaru);
-void cariRentangBiaya(adrNode root, int minBiaya, int maxBiaya);
+void cariRentangBiaya(adrNode root, float bawah, float atas);
+/* I.S. tree mungkin kosong, bawah tidak lebih besar dari atas
+   F.S. menampilkan resep berbiaya bawah sampai atas, terurut dari yang termurah */
 
-//integrasi menu
-void menuPohonBiaya(ListResep L1, BinTree &T);
-void menuCariAnggaran(BinTree T);
-
-#endif // TREE_H_INCLUDED
+#endif
