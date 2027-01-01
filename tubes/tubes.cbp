@@ -31,10 +31,20 @@
 		<Compiler>
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
+			<Add option="-std=c++11" />
 		</Compiler>
+		<Unit filename="dataAwal.cpp" />
+		<Unit filename="dataAwal.h" />
 		<Unit filename="katering.cpp" />
 		<Unit filename="katering.h" />
 		<Unit filename="main.cpp" />
+		<Unit filename="menu.cpp" />
+		<Unit filename="menu.h" />
+		<Unit filename="tree.cpp" />
+		<Unit filename="tree.h" />
+		<Linker>
+			<Add option="-static" />
+		</Linker>
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

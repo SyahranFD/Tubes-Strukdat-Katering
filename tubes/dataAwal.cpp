@@ -1,49 +1,68 @@
-#include "tree.h"
+#include "dataAwal.h"
 
-// nambah data resep ke tree
-void tambahKeTree(BinTree &T, string id, string nama, int biaya) {
-    InfoBiayaResep data;
-    data.estimasiBiaya = biaya;
-    data.idResep = id;
-    data.namaResep = nama;
-    data.pResep = nullptr; // Belum terhubung ke MLL sebelum merge
+using namespace std;
 
-    adrNode p = alokasiNode(data);
-    insertNode(T.root, p);
+/* REZA FAHRI AFIDAN */
+void tambahDataBahan(ListBahan &LB, string kode, string nama, string kategori, string satuan, int harga, float stok) {
+    infoBahan X;
+    X.kodeBahan = kode;
+    X.namaBahan = nama;
+    X.kategori = kategori;
+    X.satuan = satuan;
+    X.hargaPerSatuan = harga;
+    X.stok = stok;
+    insertFirstBahan(LB, alokasiBahan(X));
 }
 
-// --- Bagian List ---
-void dataAwalList(ListResep &L1, ListBahan &L2) {
-    // mausukkin datanya
+/* REZA FAHRI AFIDAN */
+adrResep tambahDataResep(ListResep &LR, string kode, string nama, string kategori) {
+    infoResep X;
+    X.kodeResep = kode;
+    X.namaMasakan = nama;
+    X.kategori = kategori;
+    X.estimasiBiaya = 0;
+    adrResep R = alokasiResep(X);
+    insertLastResep(LR, R);
+    return R;
 }
 
-// --- Bagian Tree ---
-void dataAwalTree(BinTree &T) {
-    // root
-    tambahKeTree(T, "R07", "Ayam Goreng Tepung Crispy", 25000);
+/* REZA FAHRI AFIDAN */
+void dataAwal(ListBahan &LB, ListResep &LR) {
+    // insert first, jadi diisi dari kode terakhir agar B01 berada di awal
+    tambahDataBahan(LB, "B08", "Susu Cair", "Cairan", "L", 18000, 2);
+    tambahDataBahan(LB, "B07", "Ayam", "Protein", "kg", 40000, 10);
+    tambahDataBahan(LB, "B06", "Kunyit", "Bumbu", "kg", 24000, 0.5);
+    tambahDataBahan(LB, "B05", "Santan", "Cairan", "L", 30000, 0);
+    tambahDataBahan(LB, "B04", "Minyak Goreng", "Minyak", "L", 20000, 3);
+    tambahDataBahan(LB, "B03", "Bawang Merah", "Bumbu", "kg", 36000, 2);
+    tambahDataBahan(LB, "B02", "Telur", "Protein", "butir", 2500, 60);
+    tambahDataBahan(LB, "B01", "Beras", "Pokok", "kg", 14000, 20);
 
-    // h2
-    tambahKeTree(T, "R03", "Telur Balado Spesial", 15000);
-    tambahKeTree(T, "R11", "Gurame Bakar Kecap Pedas", 42000);
+    adrResep R = tambahDataResep(LR, "R01", "Paket Nasi Goreng Telur", "Paket Nasi");
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B01"), 0.15));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B02"), 1));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B03"), 0.03));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B04"), 0.03));
 
-    // h3
-    tambahKeTree(T, "R02", "Tahu Tempe Bacem", 12000);
-    tambahKeTree(T, "R06", "Perkedel Kentang Daging", 22000);
-    tambahKeTree(T, "R09", "Ayam Bakar Kecap Madu", 30000);
-    tambahKeTree(T, "R13", "Paket Nasi Box Ayam Komplit", 55000);
+    R = tambahDataResep(LR, "R02", "Paket Nasi Ayam Goreng", "Paket Nasi");
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B01"), 0.15));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B07"), 0.16));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B04"), 0.04));
 
-    // yang ini ngasal aja hirarkinya
-    tambahKeTree(T, "R01", "Tumis Kangkung Terasi", 8000);        // nilaiMin
-    tambahKeTree(T, "R04", "Gado-Gado Siram Kacang", 15000);      // buat uji kembar sama R03
-    tambahKeTree(T, "R05", "Nasi Goreng Kampung", 18000);
-    tambahKeTree(T, "R08", "Soto Ayam Kuah Kuning", 25000);       // buat uji kembar sama R07
-    tambahKeTree(T, "R10", "Kare Ayam Kentang Wortel", 35000);
-    tambahKeTree(T, "R12", "Udang Saus Tiram Spesial", 42000);    // buat uji kembar sama R11
-    tambahKeTree(T, "R14", "Rendang Daging Sapi Padang", 88000);  // nilaiMax
-}
+    R = tambahDataResep(LR, "R03", "Paket Nasi Kuning Ayam", "Paket Nasi");
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B01"), 0.15));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B05"), 0.05));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B06"), 0.005));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B07"), 0.16));
 
-// --- Buat Manggil ---
-void dataAwal(ListResep &L1, ListBahan &L2, BinTree &T) {
-    dataAwalList(L1, L2);
-    dataAwalTree(T);
+    R = tambahDataResep(LR, "R04", "Paket Nasi Telur Ceplok", "Paket Nasi");
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B01"), 0.15));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B02"), 1));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B04"), 0.02));
+
+    R = tambahDataResep(LR, "R05", "Paket Nasi Telur Dadar", "Paket Nasi");
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B01"), 0.15));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B02"), 1));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B03"), 0.02));
+    insertLastRelasi(R, alokasiRelasi(searchBahan(LB, "B04"), 0.02));
 }

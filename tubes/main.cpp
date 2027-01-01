@@ -1,59 +1,56 @@
 #include <iostream>
-#include "tree.h"
+#include "menu.h"
+#include "dataAwal.h"
 
 using namespace std;
 
-void pilihOpsi(int opsi, ListResep &L1, ListBahan &L2, BinTree &T){
-    switch (opsi) {
-        case 1:
-            //submenu
-        case 2:
-            //submenu
-        case 3:
-            //submenu
-        case 4:
-            void menuPohonBiaya(L1, &T);
-        case 5:
-            //submenu
-        case 6:
-            void menuCariAnggaran(T);
-        case 7:
-            //submenu
-        case 8:
-            //submenu
-        case 0:
-            cout << "Program selesai.\n";
-            return;
+/* REZA FAHRI AFIDAN */
+int main() {
+    ListBahan LB;
+    ListResep LR;
+    ListPesanan LP;
+    adrNode root;
 
-    }
-}
+    createListBahan(LB);
+    createListResep(LR);
+    createListPesanan(LP);
+    createTree(root);
+    dataAwal(LB, LR);
+    bangunPohonBiaya(LR, root);
 
-int main()
-{
-    int opsi = -1;
-    while (opsi != 0) {
-        cout << "\n=============================================\n";
-        cout << "   SISTEM MANAJEMEN KATERING (NINE ELEPHANT)\n";
-        cout << "=============================================\n";
-        cout << "1. Kelola Resep\n";
-        cout << "2. Kelola Bahan\n";
-        cout << "3. Kelola Takaran Resep\n";
-        cout << "4. Pohon Biaya Resep (BST)\n";
-        cout << "5. Masak Resep\n";
-        cout << "6. Cari Resep Sesuai Anggaran\n";
-        cout << "7. Laporan Bahan Terbanyak & Resep Stok Habis\n";
-        cout << "8. Daftar Belanja Pesanan\n";
-        cout << "0. Keluar\n";
-        cout << "---------------------------------------------\n";
-        cout << "Pilih menu [0-8]: ";
-        cin >> opsi;
+    int pilihan;
+    do {
+        tampilJudul("SISTEM MANAJEMEN RESEP DAN BAHAN KATERING");
+        cout << "1. Kelola resep" << endl;
+        cout << "2. Kelola bahan" << endl;
+        cout << "3. Kelola takaran" << endl;
+        cout << "4. Pohon biaya resep" << endl;
+        cout << "5. Masak resep" << endl;
+        cout << "6. Cari resep sesuai anggaran" << endl;
+        cout << "7. Laporan stok dan pemakaian" << endl;
+        cout << "8. Daftar belanja" << endl;
+        cout << "0. Keluar" << endl;
+        pilihan = bacaPilihan(8);
 
-        while (opsi < 0 || opsi > 8) {
-            cout << "Pilihan tidak valid. Masukkan angka 0-8: ";
-            cin >> opsi;
+        if (pilihan == 1) {
+            kelolaResep(LR, LP, root);
+        } else if (pilihan == 2) {
+            kelolaBahan(LB, LR, root);
+        } else if (pilihan == 3) {
+            kelolaTakaran(LB, LR, root);
+        } else if (pilihan == 4) {
+            menuPohonBiaya(LR, root);
+        } else if (pilihan == 5) {
+            menuMasak(LR);
+        } else if (pilihan == 6) {
+            menuCariAnggaran(LR, root);
+        } else if (pilihan == 7) {
+            menuLaporan(LB, LR);
+        } else if (pilihan == 8) {
+            menuBelanja(LB, LR, LP);
         }
+    } while (pilihan != 0);
 
-        pilihOpsi(opsi, L1, L2, T);
-    }
+    cout << ">> Program selesai." << endl;
     return 0;
 }
