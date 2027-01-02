@@ -52,7 +52,7 @@ string bacaTeks(string label) {
         cout << label;
         getline(cin, teks);
         teks = rapikan(teks);
-    } while (teks == "" && cin.good());
+    } while (teks == "");
     return teks;
 }
 
@@ -87,10 +87,10 @@ bool ubahAngka(string s, bool bulat, double &nilai) {
 double bacaAngka(string label, double minimum, double maksimum, bool bulat) {
     double nilai = minimum;
     bool sah = false;
-    while (!sah && cin.good()) {
+    while (!sah) {
         string teks = bacaTeks(label);
         sah = ubahAngka(teks, bulat, nilai) && nilai >= minimum && nilai <= maksimum;
-        if (!sah && cin.good()) {
+        if (!sah) {
             cout << ">> Masukkan angka ";
             if (bulat) {
                 cout << "bulat ";
@@ -124,11 +124,9 @@ int bacaPilihan(int maksimum) {
 
 /* REZA FAHRI AFIDAN */
 void tungguEnter() {
-    if (cin.good()) {
-        string teks;
-        cout << endl << "Tekan Enter untuk lanjut...";
-        getline(cin, teks);
-    }
+    string teks;
+    cout << endl << "Tekan Enter untuk lanjut...";
+    getline(cin, teks);
 }
 
 /* REZA FAHRI AFIDAN */
@@ -161,7 +159,7 @@ string bacaKodeResep(ListResep LR) {
     }
     string label = "Kode resep (contoh " + susunKode('R', nomor) + ", 0 = batal) : ";
     string kode = hurufBesar(bacaTeks(label));
-    while (kode != "0" && cin.good() && (!kodeSah(kode, 'R') || searchResep(LR, kode) != nullptr)) {
+    while (kode != "0" && (!kodeSah(kode, 'R') || searchResep(LR, kode) != nullptr)) {
         if (!kodeSah(kode, 'R')) {
             cout << ">> Kode resep berupa huruf R diikuti 2 angka." << endl;
         } else {
@@ -180,7 +178,7 @@ string bacaKodeBahan(ListBahan LB) {
     }
     string label = "Kode bahan (contoh " + susunKode('B', nomor) + ", 0 = batal) : ";
     string kode = hurufBesar(bacaTeks(label));
-    while (kode != "0" && cin.good() && (!kodeSah(kode, 'B') || searchBahan(LB, kode) != nullptr)) {
+    while (kode != "0" && (!kodeSah(kode, 'B') || searchBahan(LB, kode) != nullptr)) {
         if (!kodeSah(kode, 'B')) {
             cout << ">> Kode bahan berupa huruf B diikuti 2 angka." << endl;
         } else {
@@ -207,7 +205,7 @@ adrResep pilihResep(ListResep LR) {
         tampilGarisTabel();
         string kode = hurufBesar(bacaTeks("Kode resep (0 = batal): "));
         R = searchResep(LR, kode);
-        while (R == nullptr && kode != "0" && cin.good()) {
+        while (R == nullptr && kode != "0") {
             cout << ">> Kode " << kode << " tidak ada di daftar, coba lagi." << endl;
             kode = hurufBesar(bacaTeks("Kode resep (0 = batal): "));
             R = searchResep(LR, kode);
@@ -237,7 +235,7 @@ adrBahan pilihBahan(ListBahan LB) {
         tampilGarisTabel();
         string kode = hurufBesar(bacaTeks("Kode bahan (0 = batal): "));
         B = searchBahan(LB, kode);
-        while (B == nullptr && kode != "0" && cin.good()) {
+        while (B == nullptr && kode != "0") {
             cout << ">> Kode " << kode << " tidak ada di daftar, coba lagi." << endl;
             kode = hurufBesar(bacaTeks("Kode bahan (0 = batal): "));
             B = searchBahan(LB, kode);
@@ -262,7 +260,7 @@ bool adaPesananResep(ListPesanan LP, adrResep R) {
 /* SYAHRAN FADHIL DAFANINDRA */
 void tambahResep(ListResep &LR, adrNode &root) {
     string kode = bacaKodeResep(LR);
-    if (kode == "0" || !cin.good()) {
+    if (kode == "0") {
         cout << endl << ">> Dibatalkan." << endl;
     } else {
         string nama = hurufAwalBesar(bacaTeks("Nama masakan : "));
@@ -327,7 +325,7 @@ void kelolaResep(ListResep &LR, ListPesanan LP, adrNode &root) {
 /* ALFANDI HASSAN */
 void tambahBahan(ListBahan &LB, ListResep LR) {
     string kode = bacaKodeBahan(LB);
-    if (kode == "0" || !cin.good()) {
+    if (kode == "0") {
         cout << endl << ">> Dibatalkan." << endl;
     } else {
         string nama = hurufAwalBesar(bacaTeks("Nama bahan : "));
@@ -431,7 +429,7 @@ void kelolaBahan(ListBahan &LB, ListResep LR, adrNode &root) {
 /* SYAHRAN FADHIL DAFANINDRA */
 void isiBahanResep(ListBahan LB, adrResep R, adrNode &root) {
     string kode = "";
-    while (kode != "0" && cin.good()) {
+    while (kode != "0") {
         tampilDetailResep(R);
         cout << "Bahan yang belum ada di resep ini:" << endl;
         tampilJudulTabel("Kode", "Nama bahan", "Stok");
